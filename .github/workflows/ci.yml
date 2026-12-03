@@ -39,7 +39,8 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy src
-      - run: uv run pytest
+      # The sync endpoint is the interview task and returns 501 until a candidate implements it.
+      - run: uv run pytest --deselect tests/test_sync.py::test_sync_returns_a_success_status
 
   frontend:
     runs-on: ubuntu-latest
